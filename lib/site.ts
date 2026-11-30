@@ -4,9 +4,9 @@ const R2_PACK = `${R2_BASE}/v0-pack`
 export const IMG = {
   logo: `${R2_BASE}/brand/logo-nutralive.png`,
   favicon: `${R2_BASE}/brand/favicon-nutralive.png`,
-  banner1: `${R2_BASE}/banners-v2/banner-1-botanical-extracts.png`,
-  banner2: `${R2_BASE}/banners-v2/banner-2-quality-lab.png`,
-  banner3: `${R2_BASE}/banners-v2/banner-3-oem-custom-processing.png`,
+  banner1: `${R2_BASE}/banners-v3/banner-1-botanical-extracts.webp`,
+  banner2: `${R2_BASE}/banners-v3/banner-2-quality-lab.webp`,
+  banner3: `${R2_BASE}/banners-v3/banner-3-oem-custom-processing.webp`,
   phycocyanin: `${R2_BASE}/products-v3/phycocyanin/phycocyanin-01.jpg`,
   turmeric: `${R2_BASE}/products-v3/turmeric-curcumin-extract/turmeric-curcumin-extract-01.jpg`,
   tocopherol: `${R2_BASE}/products-v3/d-alpha-tocopherol-1300iu/d-alpha-tocopherol-1300iu-01.jpg`,
