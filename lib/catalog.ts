@@ -210,7 +210,7 @@ const fetchProductsCached = unstable_cache(
       }
     })
   },
-  ['nutralive-products-v2'],
+  ['nutralive-products-v3'],
   { revalidate: 60 },
 )
 

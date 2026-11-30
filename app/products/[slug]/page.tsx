@@ -102,16 +102,19 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       url,
       alt: `${product.name} material close-up view ${idx + 4}`,
       caption: `${product.name} — close-up material appearance and texture (${idx + 1})`,
+      fit: 'contain' as const,
     })),
     {
       url: IMG.packaging,
       alt: 'NutraLive sample bottles and aluminum foil pouches',
       caption: 'Sample dispatch format: NutraLive-labelled bottles and sealed aluminum foil pouches with COA & SPEC.',
+      fit: 'cover' as const,
     },
     {
       url: IMG.warehouse,
       alt: '25 kg fiber drums stacked on pallets in NutraLive warehouse',
       caption: 'Commercial bulk packaging: 25 kg fiber drums with double food-grade inner liner, palletized for export.',
+      fit: 'cover' as const,
     },
   ]
 

@@ -42,13 +42,13 @@ export async function CategoryMatrix() {
                     href={`/products?category=${c.slug}`}
                     className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sage bg-white transition-all hover:-translate-y-1 hover:border-leaf/60 hover:shadow-[0_18px_40px_-20px_rgba(22,54,26,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
                   >
-                    <div className="aspect-[5/4] w-full overflow-hidden bg-cream">
+                    <div className="aspect-[5/4] w-full overflow-hidden border-b border-sage/50 bg-white p-3">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={img}
                         alt={`${c.name} representative sample`}
                         loading="lazy"
-                        className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        className="size-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
                       />
                     </div>
                     <div className="flex flex-1 flex-col p-5">

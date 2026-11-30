@@ -71,14 +71,14 @@ export default async function ApplicationsPage() {
                           href={`/products/${p.slug}`}
                           className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sage bg-white transition-all hover:-translate-y-0.5 hover:border-forest hover:shadow-md focus-visible:outline-2 focus-visible:outline-leaf"
                         >
-                          <div className="aspect-[16/10] w-full overflow-hidden bg-cream">
+                          <div className="aspect-[16/10] w-full overflow-hidden border-b border-sage/50 bg-white p-2.5">
                             {p.image ? (
                               // eslint-disable-next-line @next/next/no-img-element
                               <img
                                 src={p.image}
                                 alt={p.name}
                                 loading="lazy"
-                                className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                                className="size-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
                               />
                             ) : null}
                           </div>

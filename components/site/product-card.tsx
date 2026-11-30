@@ -8,14 +8,14 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
       href={`/products/${product.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sage bg-white transition-all hover:-translate-y-1 hover:border-leaf/60 hover:shadow-[0_18px_40px_-20px_rgba(22,54,26,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream">
+      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-sage/50 bg-white p-3">
         {product.image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={product.image}
             alt={product.name}
             loading="lazy"
-            className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            className="size-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
           />
         ) : (
           <div className="flex size-full items-center justify-center bg-gradient-to-br from-cream to-accent text-sm font-medium text-forest">

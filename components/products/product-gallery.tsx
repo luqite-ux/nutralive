@@ -9,6 +9,7 @@ export type GalleryItem = {
   url: string
   alt: string
   caption?: string
+  fit?: 'contain' | 'cover'
 }
 
 export function ProductHeroGallery({
@@ -48,14 +49,14 @@ export function ProductHeroGallery({
         type="button"
         onClick={() => currentUrl && setLightboxOpen(true)}
         aria-label={`Zoom ${productName} main image`}
-        className="group relative block aspect-[4/3] w-full overflow-hidden rounded-3xl border border-sage bg-cream focus-visible:outline-2 focus-visible:outline-leaf"
+        className="group relative block aspect-[4/3] w-full overflow-hidden rounded-3xl border border-sage bg-white p-4 focus-visible:outline-2 focus-visible:outline-leaf"
       >
         {currentUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={currentUrl}
             alt={`${productName} — primary view ${selectedIdx + 1}`}
-            className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="size-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
           <div className="flex size-full items-center justify-center text-forest">{productName}</div>
@@ -78,7 +79,7 @@ export function ProductHeroGallery({
               aria-label={`Show ${productName} view ${idx + 1}`}
               onClick={() => setSelectedIdx(idx)}
               className={cn(
-                'relative aspect-[4/3] overflow-hidden rounded-xl border-2 bg-cream transition-all focus-visible:outline-2 focus-visible:outline-leaf',
+                'relative aspect-[4/3] overflow-hidden rounded-xl border-2 bg-white p-1.5 transition-all focus-visible:outline-2 focus-visible:outline-leaf',
                 idx === selectedIdx
                   ? 'border-forest ring-2 ring-leaf/30'
                   : 'border-sage opacity-80 hover:border-leaf hover:opacity-100',
@@ -89,7 +90,7 @@ export function ProductHeroGallery({
                 src={url}
                 alt={`${productName} thumbnail ${idx + 1}`}
                 loading="lazy"
-                className="size-full object-cover"
+                className="size-full object-contain"
               />
             </button>
           ))}
@@ -180,14 +181,20 @@ export function ProductDetailGallery({
               type="button"
               onClick={() => setActiveIdx(idx)}
               aria-label={`Zoom ${item.alt}`}
-              className="group relative block aspect-[4/3] w-full overflow-hidden bg-cream focus-visible:outline-2 focus-visible:outline-leaf"
+              className={cn(
+                'group relative block aspect-[4/3] w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-leaf',
+                item.fit === 'cover' ? 'bg-cream' : 'bg-white p-4',
+              )}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.url}
                 alt={item.alt}
                 loading="lazy"
-                className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className={cn(
+                  'size-full transition-transform duration-500 group-hover:scale-[1.03]',
+                  item.fit === 'cover' ? 'object-cover' : 'object-contain',
+                )}
               />
               <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-forest shadow">
                 <ZoomIn className="size-3.5" aria-hidden="true" /> Zoom
