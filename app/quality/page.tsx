@@ -13,7 +13,7 @@ import { CONTAINER } from '@/lib/site'
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.nutraliveingredients.com').replace(/\/$/, '')
 
 export const metadata: Metadata = {
-  title: 'Safety & Quality Control — Certifications & Compliance',
+  title: 'Safety & Quality Control — Certifications',
   description:
     'Nutralive quality management aligned with ISO 9001, ISO 22000, HACCP, USDA Organic, Halal and FDA registration, with full regulatory documentation.',
   alternates: { canonical: `${SITE_URL}/quality` },
