@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { cookies } from 'next/headers'
-import { Fraunces, Inter } from 'next/font/google'
+import { Inter, Lora } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
@@ -9,44 +9,44 @@ import { PREVIEW_COOKIE } from '@/lib/site-content/site-content'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
-const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap' })
+const lora = Lora({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-lora', display: 'swap' })
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.nutraliveingredients.com').replace(/\/$/, '')
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'NutraLive | Herbal Extracts, Amino Acids & Functional Ingredients Supplier',
+    default: 'NutraLive | Herbal Extracts & Nutritional Ingredients',
     template: '%s | NutraLive',
   },
   description:
-    'Nutralive Co.,Ltd (NutraLive) supplies standardized herbal extracts, amino acids, functional ingredients and USDA NOP organic ingredients, plus custom granulation, premixes, tablets and hard capsules, to global nutrition, food, cosmetic and pharmaceutical manufacturers from Nanjing, China.',
+    'NutraLive supplies herbal extracts, amino acids, functional & organic ingredients plus OEM granulation, tablets & capsules for global brands.',
   keywords: [
     'herbal extracts supplier',
+    'nutritional and cosmetic ingredients',
     'amino acids manufacturer',
     'functional ingredients',
     'organic ingredients USDA NOP',
     'nutraceutical raw materials',
-    'custom granulation',
-    'hard capsule OEM',
+    'OEM granulation tableting capsules',
   ],
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: 'NutraLive | Where Health Lives',
+    title: 'NutraLive | Nutritional & Cosmetic Ingredients',
     description:
-      'Standardized botanical extracts, amino acids, functional and organic ingredients with custom processing for global manufacturers.',
+      'Herbal extracts, amino acids, functional & organic ingredients with OEM granulation, premix, tableting & hard capsule manufacturing.',
     type: 'website',
     url: SITE_URL,
     siteName: 'NutraLive',
-    images: [{ url: IMG.banner1, width: 1408, height: 768, alt: 'NutraLive standardized botanical extracts and functional ingredients' }],
+    images: [{ url: IMG.banner1, width: 1408, height: 768, alt: 'NutraLive nutritional and cosmetic ingredients' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NutraLive | Where Health Lives',
+    title: 'NutraLive | Nutritional & Cosmetic Ingredients',
     description:
-      'Standardized botanical extracts, amino acids, functional and organic ingredients with custom processing.',
+      'Herbal extracts, amino acids, functional & organic ingredients with OEM granulation, premix, tableting & capsules.',
     images: [IMG.banner1],
   },
 }
@@ -94,7 +94,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const isPreview = cookieStore.has(PREVIEW_COOKIE)
 
   return (
-    <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${inter.variable} ${lora.variable}`}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <script
           type="application/ld+json"

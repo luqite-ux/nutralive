@@ -21,6 +21,20 @@ export const IMG = {
   certHaccp: `${R2_BASE}/certs/cert_haccp_en.jpg`,
   certHalal: `${R2_BASE}/certs/cert_halal_p1.jpg`,
   certUsdaNop: `${R2_BASE}/certs/cert_nop_p1.jpg`,
+  certFda: `${R2_BASE}/certs/cert_fda_registration.jpg`,
+  badgeIso9001: `${R2_BASE}/certs/badge-iso9001.png`,
+  badgeIso22000: `${R2_BASE}/certs/badge-iso22000.png`,
+  badgeHaccp: `${R2_BASE}/certs/badge-haccp.png`,
+  badgeUsdaOrganic: `${R2_BASE}/certs/badge-usda-organic.png`,
+  badgeHalal: `${R2_BASE}/certs/badge-halal.png`,
+  badgeFda: `${R2_BASE}/certs/badge-fda.png`,
+  oemGranulation: `${R2_BASE}/oem/oem-granulation.jpg`,
+  oemPremix: `${R2_BASE}/oem/oem-premix.jpg`,
+  oemTableting: `${R2_BASE}/oem/oem-tableting.jpg`,
+  oemCapsules: `${R2_BASE}/oem/oem-capsules.jpg`,
+  oemGallery1: `${R2_BASE}/oem/oem-gallery-1.jpg`,
+  oemGallery2: `${R2_BASE}/oem/oem-gallery-2.jpg`,
+  aboutStudio: `${R2_BASE}/company-v3/about-botanical-studio.jpg`,
 } as const
 
 export const COMPANY = {
@@ -41,7 +55,7 @@ export const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Products', href: '/products' },
   { label: 'Applications', href: '/applications' },
-  { label: 'Custom Processing', href: '/custom-processing' },
+  { label: 'OEM', href: '/oem' },
   { label: 'Quality', href: '/quality' },
   { label: 'About', href: '/about' },
   { label: 'News', href: '/news' },
@@ -53,27 +67,27 @@ export const CONTAINER = 'mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8'
 export const FAQS = [
   {
     q: 'What are your minimum order quantities?',
-    a: 'Standard stock ingredients are available from 25 kg. Custom-processed and OEM batches such as granulation, premixes, tablets and capsules start from 500 kg. Tell us your target volume in the inquiry and we will confirm the exact MOQ for the specification you need.',
+    a: 'Standard stock ingredients are available from 25 kg. OEM batches such as granulation, premixes, tablets and capsules start from 500 kg. Tell us your target volume in the inquiry and we will confirm the exact MOQ for the specification you need.',
   },
   {
     q: 'Do you provide samples?',
-    a: 'Yes. Free samples are available for qualified commercial inquiries on selected items; other samples are offered as paid samples with courier cost. Samples ship in NutraLive-labelled bottles or foil pouches with the matching COA and specification sheet.',
+    a: 'Yes. Free samples are available upon request with the matching COA and specification sheet.',
   },
   {
     q: 'Which documents come with each shipment?',
-    a: 'Each lot is supplied with a Certificate of Analysis (COA) and product specification (SPEC). Safety data sheets, flow charts and certificate copies are available on request during supplier qualification.',
+    a: 'Each lot is supplied with a Certificate of Analysis (COA) and product specification (SPEC). Allergen, GMO, Irradiation, Vegan, BSE/TSE statements, MSDS and flow charts are available on request.',
   },
   {
     q: 'What is your typical lead time?',
-    a: 'Typical lead time is 7–10 days for standard items after order confirmation. Custom processing and organic lots are scheduled per project; we confirm the timeline in the quotation.',
+    a: 'Typical lead time is 7–10 days for standard items after order confirmation. OEM processing and organic lots are scheduled per project; we confirm the timeline in the quotation.',
   },
   {
     q: 'Can you process ingredients to our own formula?',
-    a: 'Yes. NutraLive offers custom granulation, premix blending, herbal extract tableting and hard capsule filling for food, dietary supplement, cosmetic and pharmaceutical manufacturers. Share your formula, target dosage form and packaging format to start.',
+    a: 'Yes. NutraLive offers OEM granulation, premix blending, herbal extract tableting and hard capsule filling for food, dietary supplement, cosmetic and pharmaceutical manufacturers. Share your formula, target dosage form and packaging format to start.',
   },
   {
     q: 'Which certifications do you hold?',
-    a: 'ISO 9001:2015, ISO 22000:2018, HACCP, Halal (American Halal Foundation) and the USDA NOP Organic Product List (CERES GmbH). Certificate numbers and issuing bodies are shown on our Quality page.',
+    a: 'ISO 9001:2015, ISO 22000:2018, HACCP, Halal (American Halal Foundation), USDA NOP Organic (CERES GmbH) and U.S. FDA Food Facility Registration. View our certificates on the Quality page.',
   },
   {
     q: 'Which markets do you export to?',

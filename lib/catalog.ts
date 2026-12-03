@@ -55,11 +55,11 @@ export type FullIngredientRow = {
 }
 
 export const TRADE_TERMS = {
-  moq: '25 kg standard · 500 kg custom processing / OEM',
-  sample: 'Free samples for qualified commercial inquiries; paid courier option available',
+  moq: '25 kg standard · 500 kg OEM',
+  sample: 'Free samples available upon request',
   coa: 'COA & SPEC supplied with every lot',
   leadTime: '7–10 days for standard stock items',
-  packaging: '25 kg fiber drum (bulk) · NutraLive-labelled bottles & foil pouches (samples)',
+  packaging: '25kg/drum',
 } as const
 
 const TENANT_ID = process.env.NEXT_PUBLIC_TENANT_ID?.trim() || '9a34602d-2259-4314-99bd-428d72634344'
@@ -210,7 +210,7 @@ const fetchProductsCached = unstable_cache(
       }
     })
   },
-  ['nutralive-products-v3'],
+  ['nutralive-products-v4'],
   { revalidate: 60 },
 )
 

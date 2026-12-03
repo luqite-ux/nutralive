@@ -9,7 +9,7 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.nutraliveingr
 export const metadata: Metadata = {
   title: 'Contact & Request a Quote',
   description:
-    'Contact Nutralive Co.,Ltd in Nanjing, China, or send a request for quote for herbal extracts, amino acids, functional ingredients and custom processing.',
+    'Contact Nutralive Co.,Ltd or request a quote and sample for herbal extracts, amino acids, functional ingredients and OEM services.',
   alternates: { canonical: `${SITE_URL}/contact` },
 }
 
@@ -32,14 +32,14 @@ export default function ContactPage() {
                 <li className="flex gap-3">
                   <MapPin className="mt-0.5 size-5 shrink-0 text-forest" aria-hidden="true" />
                   <span>
-                    <span className="block font-semibold text-forest-deep">Headquarters</span>
+                    <span className="block font-semibold text-forest-deep">Headquarters</span>{' '}
                     {COMPANY.address}
                   </span>
                 </li>
                 <li className="flex gap-3">
                   <Phone className="mt-0.5 size-5 shrink-0 text-forest" aria-hidden="true" />
                   <span>
-                    <span className="block font-semibold text-forest-deep">Phone</span>
+                    <span className="block font-semibold text-forest-deep">Phone</span>{' '}
                     {COMPANY.phones.map((p) => (
                       <a key={p.href} href={p.href} className="block hover:underline">
                         {p.label}
@@ -50,7 +50,7 @@ export default function ContactPage() {
                 <li className="flex gap-3">
                   <Mail className="mt-0.5 size-5 shrink-0 text-forest" aria-hidden="true" />
                   <span>
-                    <span className="block font-semibold text-forest-deep">Email</span>
+                    <span className="block font-semibold text-forest-deep">Email</span>{' '}
                     <a href={`mailto:${COMPANY.email}`} className="hover:underline">
                       {COMPANY.email}
                     </a>

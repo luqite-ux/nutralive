@@ -3,23 +3,16 @@ import { PageHero } from '@/components/site/page-hero'
 import { SectionHeading } from '@/components/site/section-heading'
 import { GlobalPartnerSectors } from '@/components/home/global-partner-sectors'
 import { CUSTOMER_GALLERIES } from '@/lib/customer-galleries'
-import { COMPANY, CONTAINER } from '@/lib/site'
+import { COMPANY, CONTAINER, IMG } from '@/lib/site'
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.nutraliveingredients.com').replace(/\/$/, '')
 
 export const metadata: Metadata = {
-  title: 'About NutraLive — Nutralive Co.,Ltd, Nanjing',
+  title: 'About NutraLive — Nutralive Co.,Ltd',
   description:
-    'Nutralive Co.,Ltd was founded in 2019 in Nanjing, China. Research, production and global supply of herbal extracts, amino acids, functional ingredients and organic ingredients.',
+    'Nutralive Co.,Ltd supplies herbal extracts, organic powders, amino acids, functional ingredients and OEM services to global manufacturers.',
   alternates: { canonical: `${SITE_URL}/about` },
 }
-
-const FACTS = [
-  { k: 'Founded', v: String(COMPANY.founded) },
-  { k: 'Headquarters', v: 'Nanjing, China' },
-  { k: 'Certifications', v: '5' },
-  { k: 'Export markets', v: COMPANY.markets.join(', ') },
-]
 
 export default function AboutPage() {
   return (
@@ -27,36 +20,46 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title={`${COMPANY.legalName}: ${COMPANY.tagline}`}
-        description="Research, production and global supply of standardized botanical and functional ingredients."
         crumbs={[{ label: 'About' }]}
       />
 
       <section className="bg-white py-14 lg:py-20">
-        <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1.2fr_1fr]`}>
-          <div className="space-y-5 text-lg leading-relaxed text-foreground/90">
+        <div className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1.2fr_1fr]`}>
+          <div className="space-y-5 text-base leading-relaxed text-foreground/90 sm:text-lg">
             <p>
-              {COMPANY.legalName}, trading as {COMPANY.brand}, was founded in {COMPANY.founded} in Nanjing, China. We
-              specialize in the research, production and global supply of herbal extracts, amino acids, functional
-              ingredients and USDA NOP organic ingredients.
+              Nutralive Co.,Ltd has been developing to an important manufacturer and supplier of nutrition, cosmetic
+              and pharmaceutical industries. We supply to the end-use manufacturers, contract manufacturers,
+              wholesalers and distributors all over the world.
+            </p>
+            <p>
+              We focus on Skin Care, Joint Health, Cardiovascular Health, Sports Nutrition, Vision Protection and
+              Cognition Improvement products. We specialize in the research, production and global supply of herbal
+              extracts, organic herbal powders, amino acids and other functional ingredients.
             </p>
             <p>
               Beyond standardized raw materials, we offer custom processing — granulation, premix blending, herbal
               extract tableting and hard capsule filling — for food, dietary supplement, cosmetic and pharmaceutical
-              manufacturers.
+              industries.
             </p>
             <p>
-              Our partners include end-use manufacturers, contract manufacturers, wholesalers and distributors across
-              Europe, the United States, Asia and Southeast Asia.
+              Our extensive product range and in-depth market knowledge enable us to offer flexible purchasing
+              solutions. We have a global product management system in place which provides us the opportunity to offer
+              our customers market knowledge and forward contracts on a global basis. We approach challenges and
+              processes boldly, with an innovative, compelling vision. We consult with customers and principals to
+              develop new ways to create value for our partners. Our people are experts in their field, with extensive
+              local market knowledge, supported by an international structure. We implement changes rapidly and
+              continuously look for ways to refresh every aspect of nutritional and functional ingredient distribution.
             </p>
           </div>
-          <dl className="grid grid-cols-2 gap-4 self-start">
-            {FACTS.map((f) => (
-              <div key={f.k} className="rounded-2xl border border-sage bg-cream p-5">
-                <dt className="text-xs font-semibold uppercase tracking-wider text-leaf-dark">{f.k}</dt>
-                <dd className="mt-1 font-sans text-lg font-semibold text-forest-deep">{f.v}</dd>
-              </div>
-            ))}
-          </dl>
+          <figure className="overflow-hidden rounded-3xl border border-sage bg-cream">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={IMG.aboutStudio}
+              alt="Botanical extracts, herbal powders and functional ingredients supplied by Nutralive Co.,Ltd"
+              loading="lazy"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </figure>
         </div>
       </section>
 
@@ -82,12 +85,16 @@ export default function AboutPage() {
           </ul>
 
           <div className="mt-16">
-            <SectionHeading
-              eyebrow="Warehousing & Export Logistics"
-              title="25 kg fiber-drum storage & international dispatch"
-              description="Palletized bulk inventory and export-ready container loading for global supply."
-            />
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-leaf-dark">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-leaf" />
+                Warehousing &amp; Export Logistics
+              </p>
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
+                Palletized bulk inventory and export-ready container loading for global supply.
+              </p>
+            </div>
+            <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {[...CUSTOMER_GALLERIES.warehouse, ...CUSTOMER_GALLERIES.logistics].map((photo) => (
                 <li key={photo.id} className="overflow-hidden rounded-2xl border border-sage bg-white">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -78,7 +78,7 @@ const MODES: Mode[] = [
       { k: 'Inputs', v: 'Your formula or NutraLive extracts' },
       { k: 'Packaging', v: 'Bottles, foil pouches, bulk' },
     ],
-    href: '/custom-processing',
+    href: '/oem',
     fallback: IMG.banner3,
   },
 ]

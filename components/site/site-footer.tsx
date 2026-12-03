@@ -19,8 +19,8 @@ export function SiteFooter() {
           <Logo />
           <p className="mt-4 font-display text-lg italic text-forest">{COMPANY.tagline}</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Herbal extracts, amino acids, functional ingredients and USDA NOP organic ingredients, with custom
-            processing for global food, supplement, cosmetic and pharmaceutical manufacturers.
+            Herbal extracts, amino acids, functional ingredients and USDA NOP organic ingredients, with OEM services
+            for global food, supplement, cosmetic and pharmaceutical manufacturers.
           </p>
         </div>
 
@@ -82,7 +82,7 @@ export function SiteFooter() {
       <div className="border-t border-sage">
         <div className={`${CONTAINER} flex flex-col gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between`}>
           <Copyright />
-          <p>ISO 9001 · ISO 22000 · HACCP · Halal · USDA NOP Organic</p>
+          <p>ISO 9001 · ISO 22000 · HACCP · Halal · USDA NOP Organic · FDA</p>
         </div>
       </div>
     </footer>

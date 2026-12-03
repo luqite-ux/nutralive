@@ -34,9 +34,9 @@ export function CustomProcessingShowcase() {
       <div className={`${CONTAINER} grid items-center gap-12 lg:grid-cols-2`}>
         <Reveal>
           <SectionHeading
-            eyebrow="Custom Processing"
+            eyebrow="OEM"
             title="From ingredient to finished dosage form"
-            description="Send your formula and target format. NutraLive processes and packs it for private-label and contract manufacturing, from 500 kg."
+            description="Send your formula and target format. NutraLive processes and packs granules, premixes, tablets and hard capsules for private-label and OEM manufacturing."
           />
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {PILLARS.map((p) => (
@@ -50,8 +50,8 @@ export function CustomProcessingShowcase() {
             ))}
           </ul>
           <Button asChild size="lg" className="mt-8 bg-forest hover:bg-forest-deep">
-            <Link href="/custom-processing">
-              Explore custom processing <ArrowRight />
+            <Link href="/oem">
+              Explore OEM <ArrowRight />
             </Link>
           </Button>
         </Reveal>
@@ -60,13 +60,13 @@ export function CustomProcessingShowcase() {
           <figure className="overflow-hidden rounded-3xl border border-sage bg-white">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={IMG.packaging || '/placeholder.svg'}
-              alt="NutraLive-labelled sample bottles and aluminum foil pouches"
+              src={IMG.oemGallery1 || '/placeholder.svg'}
+              alt="NutraLive OEM botanical tablets, two-piece hard capsules and herbal extract powders"
               loading="lazy"
               className="aspect-[4/3] w-full object-cover"
             />
             <figcaption className="border-t border-sage px-5 py-4 text-sm text-muted-foreground">
-              NutraLive sample bottles and aluminum foil pouches, shipped with COA and SPEC.
+              OEM dosage forms: granulation, premix blending, herbal extract tablets and hard capsules.
             </figcaption>
           </figure>
         </Reveal>

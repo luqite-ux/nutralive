@@ -4,13 +4,22 @@ import { notFound } from 'next/navigation'
 import { CheckCircle2, Clock, FileCheck2, FlaskConical, Leaf, Mail, MapPin, Package, Phone, ShieldCheck } from 'lucide-react'
 import { PageHero } from '@/components/site/page-hero'
 import { ProductCard } from '@/components/site/product-card'
-import { ProductDetailGallery, ProductHeroGallery, type GalleryItem } from '@/components/products/product-gallery'
+import { ProductHeroGallery } from '@/components/products/product-gallery'
 import { RfqForm } from '@/components/site/rfq-form'
 import { getProductBySlug, getProducts, TRADE_TERMS } from '@/lib/catalog'
+import { CERT_BADGES } from '@/lib/certificates'
 import { getSector } from '@/lib/sectors'
 import { COMPANY, CONTAINER, IMG } from '@/lib/site'
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.nutraliveingredients.com').replace(/\/$/, '')
+
+const FLAGSHIP_HERBAL_SLUGS = [
+  'rhodiola-extract',
+  'bilberry-extract',
+  'kava-extract',
+  'milk-thistle-extract',
+  'grape-seed-extract',
+] as const
 
 export async function generateStaticParams() {
   const products = await getProducts('en')
@@ -22,9 +31,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = await getProductBySlug(slug, 'en')
   if (!p) return { title: 'Product not found' }
   const title = p.seoTitle || p.name
+  const hasRealSpec = Boolean(p.spec) && !/^standardized (commercial )?specification$/i.test(p.spec.trim())
   const description =
     p.seoDescription ||
-    `${p.name} (${p.spec}) supplied by ${COMPANY.legalName}. View full technical specifications, COA, sample and MOQ options.`
+    `${p.name}${hasRealSpec ? ` (${p.spec})` : ''} supplied by ${COMPANY.legalName}. View specifications, COA, samples and MOQ.`
   return {
     title,
     description,
@@ -43,8 +53,25 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const [product, allProducts] = await Promise.all([getProductBySlug(slug, 'en'), getProducts('en')])
   if (!product) notFound()
 
-  const related = allProducts.filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 4)
+  const related = (() => {
+    if (product.category === 'herbal-extracts') {
+      const bySlug = new Map(allProducts.map((p) => [p.slug, p]))
+      const flagship = FLAGSHIP_HERBAL_SLUGS
+        .filter((s) => s !== product.slug)
+        .map((s) => bySlug.get(s))
+        .filter((p): p is NonNullable<typeof p> => Boolean(p))
+      if (flagship.length > 0) return flagship
+    }
+    return allProducts.filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 4)
+  })()
+
   const sectors = product.sectors.map((s) => getSector(s)).filter(Boolean)
+  const hasRealSpec = Boolean(product.spec) && !/^standardized (commercial )?specification$/i.test(product.spec.trim())
+
+  const cleanDescription = (product.description || '')
+    .replace(/\s*Product Form:.*$/i, '')
+    .replace(/\s*\|\s*(Certification|MOQ|Spec|Test Method|Lead Time|Shelf Life).*$/i, '')
+    .trim()
 
   const badges = [
     { icon: Package, label: 'MOQ', value: TRADE_TERMS.moq },
@@ -53,9 +80,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     { icon: Clock, label: 'Lead time', value: TRADE_TERMS.leadTime },
   ]
 
-  const extraSpecRows = Object.entries(product.specs).filter(
-    ([k]) => !['product name', 'category'].includes(k.toLowerCase()),
-  )
+  const extraSpecRows = Object.entries(product.specs)
+    .filter(([k]) => !['product name', 'category', 'certification', 'certifications'].includes(k.toLowerCase()))
+    .map(([k, v]) => {
+      if (k.toLowerCase() === 'moq' && !product.organic && /organic/i.test(v)) {
+        return [k, '25 kg'] as [string, string]
+      }
+      return [k, v] as [string, string]
+    })
+
   const rows: [string, string][] = [
     ['Product name', product.name],
     ['Category', product.categoryName],
@@ -69,7 +102,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           ['Appearance', product.appearance],
           ['Form', product.form],
         ] as [string, string][]),
-    ['Packaging', TRADE_TERMS.packaging],
   ]
 
   const jsonLd = {
@@ -78,12 +110,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       {
         '@type': 'Product',
         '@id': `${SITE_URL}/products/${product.slug}#product`,
+        sku: product.slug,
         name: product.name,
-        description: product.description || `${product.name} — ${product.spec}`,
+        description: cleanDescription || product.name,
         category: product.categoryName,
         image: product.gallery.length > 0 ? product.gallery : [IMG.banner1],
         brand: { '@type': 'Brand', name: COMPANY.brand },
         manufacturer: { '@id': `${SITE_URL}/#organization` },
+        additionalProperty: [
+          ...rows.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
+          { '@type': 'PropertyValue', name: 'Packaging', value: TRADE_TERMS.packaging },
+        ],
       },
       {
         '@type': 'BreadcrumbList',
@@ -97,26 +134,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   }
 
   const heroGallery = product.gallery.length > 0 ? product.gallery.slice(0, 3) : (product.image ? [product.image] : [])
-  const detailPhotos: GalleryItem[] = [
-    ...product.gallery.slice(3).map((url, idx) => ({
-      url,
-      alt: `${product.name} material close-up view ${idx + 4}`,
-      caption: `${product.name} — close-up material appearance and texture (${idx + 1})`,
-      fit: 'contain' as const,
-    })),
-    {
-      url: IMG.packaging,
-      alt: 'NutraLive sample bottles and aluminum foil pouches',
-      caption: 'Sample dispatch format: NutraLive-labelled bottles and sealed aluminum foil pouches with COA & SPEC.',
-      fit: 'cover' as const,
-    },
-    {
-      url: IMG.warehouse,
-      alt: '25 kg fiber drums stacked on pallets in NutraLive warehouse',
-      caption: 'Commercial bulk packaging: 25 kg fiber drums with double food-grade inner liner, palletized for export.',
-      fit: 'cover' as const,
-    },
-  ]
 
   return (
     <>
@@ -127,7 +144,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <PageHero
         eyebrow={product.categoryName}
         title={product.name}
-        description={`${product.spec} · ${product.form}`}
+        description={hasRealSpec ? `${product.spec} · ${product.form}` : undefined}
         crumbs={[{ label: 'Products', href: '/products' }, { label: product.name }]}
       />
 
@@ -138,8 +155,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
 
           <div>
-            {product.description && (
-              <p className="mb-6 text-base leading-relaxed text-foreground/90">{product.description}</p>
+            <h2 className="font-display text-2xl font-semibold text-forest-deep">{product.name}</h2>
+            {cleanDescription && (
+              <p className="mt-2 mb-6 text-sm leading-relaxed text-muted-foreground">{cleanDescription}</p>
             )}
 
             <ul className="grid gap-3 sm:grid-cols-2">
@@ -155,7 +173,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </ul>
             {product.organic && (
               <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-sm font-semibold text-forest">
-                <Leaf className="size-4" aria-hidden="true" /> USDA NOP organic product list (CERES GmbH)
+                <Leaf className="size-4" aria-hidden="true" /> USDA NOP Organic
               </p>
             )}
 
@@ -165,13 +183,39 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 <caption className="sr-only">{product.name} specification</caption>
                 <tbody>
                   {rows.map(([k, v]) => (
-                    <tr key={k} className="border-b border-sage last:border-0">
+                    <tr key={k} className="border-b border-sage">
                       <th scope="row" className="w-2/5 bg-cream px-4 py-3 font-semibold text-forest-deep">
                         {k}
                       </th>
                       <td className="px-4 py-3 text-foreground/85">{v}</td>
                     </tr>
                   ))}
+                  <tr className="border-b border-sage">
+                    <th scope="row" className="w-2/5 bg-cream px-4 py-3 font-semibold text-forest-deep">
+                      Certification
+                    </th>
+                    <td className="px-4 py-3">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        {CERT_BADGES.map((badge) => (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            key={badge.id}
+                            src={badge.image}
+                            alt={badge.label}
+                            title={badge.label}
+                            loading="lazy"
+                            className="h-9 w-auto object-contain"
+                          />
+                        ))}
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="w-2/5 bg-cream px-4 py-3 font-semibold text-forest-deep">
+                      Packaging
+                    </th>
+                    <td className="px-4 py-3 text-foreground/85">{TRADE_TERMS.packaging}</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -215,23 +259,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <section className="border-t border-sage bg-white py-14 lg:py-20">
-        <div className={CONTAINER}>
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-leaf-dark">Product Visual Details</p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-forest-deep">
-              Material Appearance, Sample &amp; Bulk Packaging
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Inspect real lot photography, particle texture, sample dispatch bottles and 25 kg fiber-drum export packaging. Click any image to zoom.
-            </p>
-          </div>
-          <div className="mt-8">
-            <ProductDetailGallery productName={product.name} items={detailPhotos} />
-          </div>
-        </div>
-      </section>
-
       <section id="rfq" className="border-y border-sage bg-cream py-14 lg:py-20">
         <div className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1fr_1.2fr]`}>
           <div className="space-y-6">
@@ -255,15 +282,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 </li>
                 <li className="flex items-start gap-3">
                   <FlaskConical className="mt-0.5 size-4 shrink-0 text-leaf-dark" aria-hidden="true" />
-                  <span>Evaluation samples shipped in NutraLive-labelled bottles or foil pouches</span>
+                  <span>Free samples available upon request with COA and specification sheet</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Package className="mt-0.5 size-4 shrink-0 text-leaf-dark" aria-hidden="true" />
-                  <span>Standard MOQ from 25 kg; custom granulation, premix, tablets &amp; capsules from 500 kg</span>
+                  <span>Standard MOQ from 25 kg; OEM granulation, premix, tablets &amp; capsules from 500 kg</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <ShieldCheck className="mt-0.5 size-4 shrink-0 text-leaf-dark" aria-hidden="true" />
-                  <span>ISO 9001 · ISO 22000 · HACCP · Halal · USDA NOP Organic certified supply</span>
+                  <span>ISO 9001 · ISO 22000 · HACCP · Halal · USDA NOP Organic · FDA</span>
                 </li>
               </ul>
             </div>
@@ -296,8 +323,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </ul>
             </div>
           </div>
-          <div className="rounded-3xl border border-sage bg-white p-7 shadow-sm lg:p-9">
-            <RfqForm defaultProduct={`${product.name} — ${product.spec}`} idPrefix="product-rfq" />
+          <div className="rounded-3xl border border-sage bg-white p-6 shadow-sm lg:p-8">
+            <RfqForm defaultProduct={product.name} idPrefix="product-rfq" />
           </div>
         </div>
       </section>
@@ -305,8 +332,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       {related.length > 0 && (
         <section className="bg-white py-14 lg:py-20">
           <div className={CONTAINER}>
-            <h2 className="text-2xl font-semibold">More in {product.categoryName}</h2>
-            <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <h2 className="text-2xl font-semibold">More {product.categoryName}</h2>
+            <ul
+              className={
+                related.length >= 5
+                  ? 'mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5'
+                  : 'mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4'
+              }
+            >
               {related.map((p) => (
                 <li key={p.slug}>
                   <ProductCard product={p} />

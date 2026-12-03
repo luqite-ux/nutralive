@@ -20,7 +20,7 @@ export function FaqAndRfq() {
           <SectionHeading
             eyebrow="FAQ"
             title="Sourcing questions, answered"
-            description="Order terms, samples, documents and custom processing at a glance."
+            description="Order terms, samples, documents and OEM services at a glance."
           />
         </Reveal>
 
@@ -53,14 +53,14 @@ export function FaqAndRfq() {
                 <li className="flex gap-3">
                   <MapPin className="mt-0.5 size-5 shrink-0 text-forest" aria-hidden="true" />
                   <span>
-                    <span className="block font-semibold text-forest-deep">Headquarters</span>
+                    <span className="block font-semibold text-forest-deep">Headquarters</span>{' '}
                     {COMPANY.address}
                   </span>
                 </li>
                 <li className="flex gap-3">
                   <Phone className="mt-0.5 size-5 shrink-0 text-forest" aria-hidden="true" />
                   <span>
-                    <span className="block font-semibold text-forest-deep">Phone</span>
+                    <span className="block font-semibold text-forest-deep">Phone</span>{' '}
                     {COMPANY.phones.map((p, i) => (
                       <span key={p.href}>
                         {i > 0 && <span aria-hidden="true"> / </span>}
@@ -74,7 +74,7 @@ export function FaqAndRfq() {
                 <li className="flex gap-3">
                   <Mail className="mt-0.5 size-5 shrink-0 text-forest" aria-hidden="true" />
                   <span>
-                    <span className="block font-semibold text-forest-deep">Email</span>
+                    <span className="block font-semibold text-forest-deep">Email</span>{' '}
                     <a href={`mailto:${COMPANY.email}`} className="hover:underline">
                       {COMPANY.email}
                     </a>

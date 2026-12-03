@@ -72,25 +72,46 @@ export async function POST(request: Request) {
       parsed.data.message ? `Message: ${parsed.data.message}` : '',
     ].filter(Boolean).join('\n')
 
-    const { error } = await supabase.from('inquiries').insert({
-      tenant_id: tenantId,
-      name: parsed.data.name,
-      email: parsed.data.email,
-      company: parsed.data.company,
-      phone: parsed.data.phone || null,
-      product_name: parsed.data.product,
-      message: fullMessage,
-      status: 'new',
-    })
+    const { data: inserted, error } = await supabase
+      .from('inquiries')
+      .insert({
+        tenant_id: tenantId,
+        name: parsed.data.name,
+        email: parsed.data.email,
+        company: parsed.data.company,
+        phone: parsed.data.phone || null,
+        subject: parsed.data.product,
+        message: fullMessage,
+        status: 'unread',
+      })
+      .select('id')
+      .single()
 
-    if (error) {
+    if (error || !inserted?.id) {
       return NextResponse.json(
         { ok: false, error: 'Unable to record inquiry at this time. Please email info@nutraliveingredients.com.' },
         { status: 500 },
       )
     }
 
-    return NextResponse.json({ ok: true })
+    // Non-blocking notification to shared admin console after confirmed atomic write
+    try {
+      const adminOrigin = (process.env.NEXT_PUBLIC_ADMIN_URL || 'https://admin.globle-trade.com').trim().replace(/\/+$/, '')
+      const notifySecret = process.env.INQUIRY_NOTIFY_SECRET?.trim()
+      await fetch(`${adminOrigin}/api/inquiries/notify`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(notifySecret ? { 'x-inquiry-notify-secret': notifySecret } : {}),
+        },
+        body: JSON.stringify({ tenantId, inquiryId: inserted.id }),
+        signal: AbortSignal.timeout(4000),
+      })
+    } catch {
+      // Non-fatal notification failure does not drop confirmed inquiry
+    }
+
+    return NextResponse.json({ ok: true, id: inserted.id })
   } catch {
     return NextResponse.json(
       { ok: false, error: 'Unable to process inquiry right now. Please try again.' },

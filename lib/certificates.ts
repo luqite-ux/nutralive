@@ -74,4 +74,24 @@ export const CERTIFICATES: Certificate[] = [
     validity: 'CERES Organic Certified List',
     image: `${R2_CERTS}/cert_nop_p1.jpg`,
   },
+  {
+    id: 'fda',
+    name: 'FDA Facility Registration',
+    short: 'U.S. Food & Drug Administration',
+    number: 'Registered Food Facility',
+    numberLabel: 'Registration',
+    issuer: 'U.S. Food and Drug Administration (FDA)',
+    accreditation: 'Center for Food Safety & Applied Nutrition',
+    scope: 'Registered food facility for export supply to the United States.',
+    image: `${R2_CERTS}/cert_fda_registration.jpg`,
+  },
 ]
+
+export const CERT_BADGES = [
+  { id: 'iso-9001', label: 'ISO 9001', image: `${R2_CERTS}/badge-iso9001.png` },
+  { id: 'iso-22000', label: 'ISO 22000', image: `${R2_CERTS}/badge-iso22000.png` },
+  { id: 'haccp', label: 'HACCP', image: `${R2_CERTS}/badge-haccp.png` },
+  { id: 'usda-organic', label: 'USDA Organic', image: `${R2_CERTS}/badge-usda-organic.png` },
+  { id: 'halal', label: 'Halal', image: `${R2_CERTS}/badge-halal.png` },
+  { id: 'fda', label: 'FDA', image: `${R2_CERTS}/badge-fda.png` },
+] as const

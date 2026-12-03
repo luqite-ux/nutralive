@@ -3,6 +3,10 @@ import { ArrowUpRight } from 'lucide-react'
 import type { CatalogProduct } from '@/lib/catalog'
 
 export function ProductCard({ product }: { product: CatalogProduct }) {
+  const hasRealSpec =
+    Boolean(product.spec) &&
+    !/^standardized (commercial )?specification$/i.test(product.spec.trim())
+
   return (
     <Link
       href={`/products/${product.slug}`}
@@ -33,18 +37,22 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
         <h3 className="mt-1.5 line-clamp-2 font-sans text-lg font-semibold leading-snug text-forest-deep">
           {product.name}
         </h3>
-        <dl className="mt-3 space-y-1 text-sm text-muted-foreground">
-          <div className="flex gap-2">
-            <dt className="shrink-0 font-medium text-foreground/80">Spec</dt>
-            <dd className="line-clamp-2">{product.spec}</dd>
-          </div>
-          {product.cas && (
-            <div className="flex gap-2">
-              <dt className="shrink-0 font-medium text-foreground/80">CAS</dt>
-              <dd className="tabular-nums">{product.cas}</dd>
-            </div>
-          )}
-        </dl>
+        {(hasRealSpec || product.cas) && (
+          <dl className="mt-3 space-y-1 text-sm text-muted-foreground">
+            {hasRealSpec && (
+              <div className="flex gap-2">
+                <dt className="shrink-0 font-medium text-foreground/80">Spec</dt>
+                <dd className="line-clamp-2">{product.spec}</dd>
+              </div>
+            )}
+            {product.cas && (
+              <div className="flex gap-2">
+                <dt className="shrink-0 font-medium text-foreground/80">CAS</dt>
+                <dd className="tabular-nums">{product.cas}</dd>
+              </div>
+            )}
+          </dl>
+        )}
         <span className="mt-auto flex items-center gap-1.5 pt-5 text-sm font-semibold text-forest">
           View specification
           <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

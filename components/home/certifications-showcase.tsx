@@ -14,8 +14,8 @@ export function CertificationsShowcase() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
               eyebrow="Certifications"
-              title="Five international certifications, each individually documented"
-              description="Certificate numbers and issuing bodies are shown for every standard. Click a preview to zoom into the original certificate."
+              title="International certifications & FDA registration"
+              description="ISO 9001, ISO 22000, HACCP, Halal, USDA NOP Organic and FDA facility registration. Click any certificate to inspect."
             />
             <Button asChild variant="outline" className="border-forest text-forest">
               <Link href="/quality">

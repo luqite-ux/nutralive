@@ -58,16 +58,16 @@ export const CUSTOMER_GALLERIES: Record<'factory' | 'lab' | 'warehouse' | 'logis
   ],
   "lab": [
     {
-      "id": "media-src-0384",
-      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/company-v2/qc-lab/nutralive-qc-lab-01.jpg",
-      "title": "Analytical HPLC, GC & Microbiology QC Laboratory 1",
-      "alt": "Analytical HPLC, GC & Microbiology QC Laboratory — Nutralive Co.,Ltd facility view 1"
+      "id": "media-src-0384-v3",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/company-v3/qc-lab-hplc-clean.jpg",
+      "title": "Analytical HPLC & GC Testing Workstation",
+      "alt": "Analytical HPLC chromatography instrument and sample vials in Nutralive QC laboratory"
     },
     {
-      "id": "media-src-0385",
-      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/company-v2/qc-lab/nutralive-qc-lab-02.jpg",
-      "title": "Analytical HPLC, GC & Microbiology QC Laboratory 2",
-      "alt": "Analytical HPLC, GC & Microbiology QC Laboratory — Nutralive Co.,Ltd facility view 2"
+      "id": "media-src-0385-v3",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/company-v3/qc-lab-pipette-clean.jpg",
+      "title": "Botanical Extract Sample Preparation",
+      "alt": "Precision pipetting and volumetric sample preparation for botanical extract assay"
     },
     {
       "id": "media-src-0386",
@@ -100,10 +100,10 @@ export const CUSTOMER_GALLERIES: Record<'factory' | 'lab' | 'warehouse' | 'logis
       "alt": "Analytical HPLC, GC & Microbiology QC Laboratory — Nutralive Co.,Ltd facility view 7"
     },
     {
-      "id": "media-src-0391",
-      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/company-v2/qc-lab/nutralive-qc-lab-08.jpg",
-      "title": "Analytical HPLC, GC & Microbiology QC Laboratory 8",
-      "alt": "Analytical HPLC, GC & Microbiology QC Laboratory — Nutralive Co.,Ltd facility view 8"
+      "id": "media-src-0391-v3",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/company-v3/qc-lab-balance-clean.jpg",
+      "title": "Precision Balance & UV Spectrophotometer Testing",
+      "alt": "Precision analytical balance and UV spectrophotometer with botanical powder samples"
     }
   ],
   "warehouse": [
@@ -126,10 +126,10 @@ export const CUSTOMER_GALLERIES: Record<'factory' | 'lab' | 'warehouse' | 'logis
       "alt": "25 kg Fiber-Drum Storage & Finished Goods Warehouse — Nutralive Co.,Ltd facility view 3"
     },
     {
-      "id": "media-src-0380",
-      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/company/warehouse/nutralive-warehouse-04.jpg",
-      "title": "25 kg Fiber-Drum Storage & Finished Goods Warehouse 4",
-      "alt": "25 kg Fiber-Drum Storage & Finished Goods Warehouse — Nutralive Co.,Ltd facility view 4"
+      "id": "media-src-0380-v3",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/company-v3/warehouse-drums-clean.jpg",
+      "title": "Palletized 25 kg Fiber-Drum Inventory",
+      "alt": "Neat rows of 25 kg fiber drums stacked on blue export pallets in Nutralive warehouse"
     },
     {
       "id": "media-src-0381",
@@ -160,40 +160,28 @@ export const CUSTOMER_GALLERIES: Record<'factory' | 'lab' | 'warehouse' | 'logis
   ],
   "packaging": [
     {
-      "id": "media-src-0361",
-      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/company-v2/packaging-samples/nutralive-packaging-samples-01.jpg",
-      "title": "NutraLive Labelled Sample Bottles & Foil Pouches 1",
-      "alt": "NutraLive Labelled Sample Bottles & Foil Pouches — Nutralive Co.,Ltd facility view 1"
+      "id": "oem-dosage-01",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/oem/oem-tableting.jpg",
+      "title": "Compressed Botanical Extract Tablets",
+      "alt": "Compressed herbal extract tablets in round and oval supplement formats"
     },
     {
-      "id": "media-src-0362",
-      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/company-v2/packaging-samples/nutralive-packaging-samples-02.jpg",
-      "title": "NutraLive Labelled Sample Bottles & Foil Pouches 2",
-      "alt": "NutraLive Labelled Sample Bottles & Foil Pouches — Nutralive Co.,Ltd facility view 2"
+      "id": "oem-dosage-02",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/oem/oem-capsules.jpg",
+      "title": "Two-Piece Hard Capsules",
+      "alt": "Two-piece vegetarian hard capsules filled with botanical extract powders"
     },
     {
-      "id": "media-src-0363",
-      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/company-v2/packaging-samples/nutralive-packaging-samples-03.jpg",
-      "title": "NutraLive Labelled Sample Bottles & Foil Pouches 3",
-      "alt": "NutraLive Labelled Sample Bottles & Foil Pouches — Nutralive Co.,Ltd facility view 3"
+      "id": "oem-dosage-03",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/oem/oem-gallery-1.jpg",
+      "title": "Botanical Tablets, Capsules & Powder Blends",
+      "alt": "Assorted herbal supplement tablets and hard capsules alongside fine botanical powder"
     },
     {
-      "id": "media-src-0364",
-      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/company-v2/packaging-samples/nutralive-packaging-samples-04.jpg",
-      "title": "NutraLive Labelled Sample Bottles & Foil Pouches 4",
-      "alt": "NutraLive Labelled Sample Bottles & Foil Pouches — Nutralive Co.,Ltd facility view 4"
-    },
-    {
-      "id": "media-src-0365",
-      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/company-v2/packaging-samples/nutralive-packaging-samples-05.jpg",
-      "title": "NutraLive Labelled Sample Bottles & Foil Pouches 5",
-      "alt": "NutraLive Labelled Sample Bottles & Foil Pouches — Nutralive Co.,Ltd facility view 5"
-    },
-    {
-      "id": "media-src-0366",
-      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/company-v2/packaging-samples/nutralive-packaging-samples-06.jpg",
-      "title": "NutraLive Labelled Sample Bottles & Foil Pouches 6",
-      "alt": "NutraLive Labelled Sample Bottles & Foil Pouches — Nutralive Co.,Ltd facility view 6"
+      "id": "oem-dosage-04",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/oem/oem-gallery-2.jpg",
+      "title": "OEM Finished Dosage Form Options",
+      "alt": "Custom-formulated nutraceutical tablets and two-piece hard capsules for OEM supply"
     }
   ]
 }

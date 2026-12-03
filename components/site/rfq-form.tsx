@@ -122,47 +122,53 @@ export function RfqForm({ defaultProduct = '', idPrefix = 'rfq' }: { defaultProd
   const id = (n: string) => `${idPrefix}-${n}`
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5" noValidate={false}>
-      <FieldGroup>
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field>
-            <FieldLabel htmlFor={id('name')}>Name *</FieldLabel>
-            <Input id={id('name')} name="name" required minLength={2} autoComplete="name" />
+    <form onSubmit={onSubmit} className="space-y-3.5" noValidate={false}>
+      <FieldGroup className="gap-3">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Field className="gap-1">
+            <FieldLabel htmlFor={id('name')} className="text-xs font-medium">Name *</FieldLabel>
+            <Input id={id('name')} name="name" required minLength={2} autoComplete="name" className="h-9" />
           </Field>
-          <Field>
-            <FieldLabel htmlFor={id('email')}>Email *</FieldLabel>
-            <Input id={id('email')} name="email" type="email" required autoComplete="email" />
-          </Field>
-        </div>
-        <Field>
-          <FieldLabel htmlFor={id('company')}>Company *</FieldLabel>
-          <Input id={id('company')} name="company" required autoComplete="organization" />
-        </Field>
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field>
-            <FieldLabel htmlFor={id('product')}>Product / Spec Interest *</FieldLabel>
-            <Input id={id('product')} name="product" required defaultValue={defaultProduct} placeholder="e.g. Turmeric Curcumin 95%" />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor={id('quantity')}>Quantity *</FieldLabel>
-            <Input id={id('quantity')} name="quantity" required placeholder="e.g. 500 kg" />
+          <Field className="gap-1">
+            <FieldLabel htmlFor={id('email')} className="text-xs font-medium">Email *</FieldLabel>
+            <Input id={id('email')} name="email" type="email" required autoComplete="email" className="h-9" />
           </Field>
         </div>
-        <Field>
-          <FieldLabel htmlFor={id('message')}>Message</FieldLabel>
-          <Textarea id={id('message')} name="message" rows={4} placeholder="Target specification, dosage form, packaging, destination market…" />
+        <div className="grid gap-3 sm:grid-cols-3">
+          <Field className="gap-1">
+            <FieldLabel htmlFor={id('company')} className="text-xs font-medium">Company *</FieldLabel>
+            <Input id={id('company')} name="company" required autoComplete="organization" className="h-9" />
+          </Field>
+          <Field className="gap-1">
+            <FieldLabel htmlFor={id('product')} className="text-xs font-medium">Product / Spec *</FieldLabel>
+            <Input id={id('product')} name="product" required defaultValue={defaultProduct} placeholder="e.g. Turmeric 95%" className="h-9" />
+          </Field>
+          <Field className="gap-1">
+            <FieldLabel htmlFor={id('quantity')} className="text-xs font-medium">Quantity *</FieldLabel>
+            <Input id={id('quantity')} name="quantity" required placeholder="e.g. 500 kg" className="h-9" />
+          </Field>
+        </div>
+        <Field className="gap-1.5">
+          <FieldLabel htmlFor={id('message')} className="text-sm font-medium">Message</FieldLabel>
+          <Textarea
+            id={id('message')}
+            name="message"
+            rows={7}
+            className="min-h-[168px] resize-y text-sm"
+            placeholder="Target specification, dosage form, packaging, destination market, sample request…"
+          />
         </Field>
-        <Field>
-          <FieldLabel htmlFor={id('captcha')}>Verification code *</FieldLabel>
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex h-14 w-40 items-center justify-center overflow-hidden rounded-lg border border-sage bg-cream">
+        <Field className="gap-1.5">
+          <FieldLabel htmlFor={id('captcha')} className="text-xs font-medium">Verification code *</FieldLabel>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex h-11 w-36 items-center justify-center overflow-hidden rounded-lg border border-sage bg-cream">
               {captcha ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(captcha.svg)}`}
                   alt="Four-character verification code"
-                  width={160}
-                  height={56}
+                  width={144}
+                  height={44}
                 />
               ) : loadingCaptcha ? (
                 <Spinner />
@@ -178,12 +184,13 @@ export function RfqForm({ defaultProduct = '', idPrefix = 'rfq' }: { defaultProd
               size="icon"
               aria-label="Refresh verification code"
               disabled={loadingCaptcha}
+              className="size-9"
               onClick={() => {
                 setCaptchaValue('')
                 void refreshCaptcha()
               }}
             >
-              <RefreshCw className={loadingCaptcha ? 'animate-spin' : undefined} />
+              <RefreshCw className={loadingCaptcha ? 'size-4 animate-spin' : 'size-4'} />
             </Button>
             <Input
               id={id('captcha')}
@@ -199,11 +206,11 @@ export function RfqForm({ defaultProduct = '', idPrefix = 'rfq' }: { defaultProd
               autoComplete="off"
               autoCapitalize="characters"
               spellCheck={false}
-              className="w-32 uppercase tracking-[0.2em]"
+              className="h-9 w-28 uppercase tracking-[0.2em]"
             />
           </div>
           {captchaError && (
-            <p role="alert" className="mt-2 text-xs text-destructive">
+            <p role="alert" className="mt-1 text-xs text-destructive">
               {captchaError}
             </p>
           )}
@@ -211,7 +218,7 @@ export function RfqForm({ defaultProduct = '', idPrefix = 'rfq' }: { defaultProd
       </FieldGroup>
 
       {error && (
-        <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+        <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-2.5 text-sm text-destructive">
           {error}
         </p>
       )}
@@ -226,7 +233,7 @@ export function RfqForm({ defaultProduct = '', idPrefix = 'rfq' }: { defaultProd
         Submit Inquiry
       </Button>
       <p className="text-xs text-muted-foreground">
-        Commercial wholesale and custom processing inquiries. We reply with specification, COA and sample options.
+        Commercial wholesale and OEM inquiries. We reply with specification, COA and sample options.
       </p>
     </form>
   )

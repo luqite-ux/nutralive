@@ -7,9 +7,9 @@ import { CONTAINER } from '@/lib/site'
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.nutraliveingredients.com').replace(/\/$/, '')
 
 export const metadata: Metadata = {
-  title: 'Products — Herbal Extracts, Amino Acids & Functional Ingredients',
+  title: 'Products — Herbal Extracts & Functional Ingredients',
   description:
-    'Browse NutraLive photographed core products and search our full ingredient specification index across herbal extracts, amino acids, functional ingredients and USDA NOP organic ingredients.',
+    'Browse NutraLive herbal extracts, amino acids, functional ingredients and USDA NOP organic ingredients with full specifications and COA.',
   alternates: { canonical: `${SITE_URL}/products` },
 }
 
