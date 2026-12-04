@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from 'next'
-import { cookies } from 'next/headers'
 import { Inter, Lora } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { COMPANY, IMG } from '@/lib/site'
-import { PREVIEW_COOKIE } from '@/lib/site-content/site-content'
+import { PREVIEW_COOKIE, isSitePreviewEnabled } from '@/lib/site-content/site-content'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
@@ -90,8 +89,7 @@ const ORG_JSONLD = {
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const cookieStore = await cookies()
-  const isPreview = cookieStore.has(PREVIEW_COOKIE)
+  const isPreview = await isSitePreviewEnabled()
 
   return (
     <html lang="en" className={`${inter.variable} ${lora.variable}`}>
