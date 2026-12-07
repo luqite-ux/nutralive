@@ -50,6 +50,14 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href="/oem"
+                className="text-foreground/80 hover:text-forest hover:underline"
+              >
+                Contract Manufacturer
+              </Link>
+            </li>
           </ul>
         </nav>
 

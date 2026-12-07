@@ -2,10 +2,52 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import type { CatalogProduct } from '@/lib/catalog'
 
-export function ProductCard({ product }: { product: CatalogProduct }) {
+export function ProductCard({ product, compact = false }: { product: CatalogProduct; compact?: boolean }) {
   const hasRealSpec =
     Boolean(product.spec) &&
     !/^standardized (commercial )?specification$/i.test(product.spec.trim())
+
+  if (compact) {
+    return (
+      <Link
+        href={`/products/${product.slug}`}
+        className="group flex h-full flex-col overflow-hidden rounded-xl border border-sage bg-white transition-all hover:-translate-y-0.5 hover:border-leaf/60 hover:shadow-[0_14px_30px_-18px_rgba(22,54,26,0.32)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+      >
+        <div className="relative aspect-square w-full overflow-hidden border-b border-sage/50 bg-white">
+          {product.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={product.image}
+              alt={product.name}
+              loading="lazy"
+              className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+          ) : (
+            <div className="flex size-full items-center justify-center bg-gradient-to-br from-cream to-accent p-3 text-center text-xs font-medium text-forest">
+              {product.name}
+            </div>
+          )}
+          {product.organic && (
+            <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-forest shadow-sm">
+              Organic
+            </span>
+          )}
+        </div>
+        <div className="flex flex-1 flex-col p-3.5">
+          <h3 className="line-clamp-2 font-sans text-sm font-semibold leading-snug text-forest-deep group-hover:text-forest">
+            {product.name}
+          </h3>
+          {hasRealSpec && (
+            <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">{product.spec}</p>
+          )}
+          <span className="mt-auto inline-flex items-center gap-1 pt-2.5 text-xs font-semibold text-forest">
+            Details
+            <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+          </span>
+        </div>
+      </Link>
+    )
+  }
 
   return (
     <Link

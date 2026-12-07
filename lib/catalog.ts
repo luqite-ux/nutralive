@@ -67,12 +67,12 @@ const TENANT_ID = process.env.NEXT_PUBLIC_TENANT_ID?.trim() || '9a34602d-2259-43
 function inferSectors(product: { name: string; category: string; uses: string[]; description: string }): string[] {
   const n = product.name.toLowerCase()
   const out = new Set<string>()
-  if (/phycocyanin|acai|grape seed|pomegranate|cranberry|aloe vera|tocopherol|vitamin e/.test(n)) out.add('skin-care')
-  if (/turmeric|curcumin|maitake|chaga|shiitake|dandelion|cinnamon/.test(n)) out.add('joint-health')
-  if (/berberine|phytosterol|dha|artichoke|cinnamon|tocopherol|beet root|grape seed/.test(n)) out.add('cardiovascular-health')
-  if (/dha|tryptophan|inositol|mct|maitake|chaga/.test(n)) out.add('cognition-improvement')
-  if (/isoleucine|tryptophan|alanine|mct|beet root|sunflower|chlorella|kale|wheat grass/.test(n)) out.add('sports-nutrition')
-  if (/goji|black currant|dha|acai|cranberry|kale/.test(n)) out.add('vision-protection')
+  if (/hyaluron|resveratrol|phycocyanin|acai|grape seed|pomegranate|cranberry|aloe vera|tocopherol|vitamin e/.test(n)) out.add('skin-care')
+  if (/hyaluron|turmeric|curcumin|maitake|chaga|shiitake|dandelion|cinnamon/.test(n)) out.add('joint-health')
+  if (/resveratrol|inulin|berberine|phytosterol|dha|artichoke|cinnamon|tocopherol|beet root|grape seed/.test(n)) out.add('cardiovascular-health')
+  if (/kava|rhodiola|glycine|dha|tryptophan|inositol|mct|maitake|chaga/.test(n)) out.add('cognition-improvement')
+  if (/eaa|creatine|glycine|rhodiola|isoleucine|tryptophan|alanine|mct|beet root|sunflower|chlorella|kale|wheat grass/.test(n)) out.add('sports-nutrition')
+  if (/bilberry|goji|black currant|dha|acai|cranberry|kale/.test(n)) out.add('vision-protection')
   if (out.size === 0) out.add('cardiovascular-health')
   return [...out]
 }

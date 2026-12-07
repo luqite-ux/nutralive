@@ -1,66 +1,53 @@
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
-import { getCategories, getProducts } from '@/lib/catalog'
-import { CONTAINER, IMG } from '@/lib/site'
-import { SectionHeading } from '@/components/site/section-heading'
+import { getCategories } from '@/lib/catalog'
+import { CONTAINER } from '@/lib/site'
 import { Reveal } from '@/components/site/reveal'
 
-const FALLBACK_IMAGES: Record<string, string> = {
-  'herbal-extracts': IMG.turmeric,
-  'amino-acids': IMG.banner3,
-  'functional-ingredients': IMG.tocopherol,
-  'organic-ingredients': IMG.beetroot,
+const CONCEPT_IMAGES: Record<string, string> = {
+  'herbal-extracts':
+    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/categories-v4/herbal-plants-ca125b1f.jpg',
+  'amino-acids':
+    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/categories-v4/amino-pets-447e0fd3.jpg',
+  'functional-ingredients':
+    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/categories-v4/functional-health-e4dc18a3.jpg',
+  'organic-ingredients':
+    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/categories-v4/organic-fruits-32bcce87.jpg',
 }
 
 export async function CategoryMatrix() {
-  const [categories, products] = await Promise.all([getCategories('en'), getProducts('en')])
-  const countByCat = new Map<string, number>()
-  const firstImgByCat = new Map<string, string>()
-  for (const p of products) {
-    countByCat.set(p.category, (countByCat.get(p.category) ?? 0) + 1)
-    if (!firstImgByCat.has(p.category) && p.image) firstImgByCat.set(p.category, p.image)
-  }
+  const categories = await getCategories('en')
 
   return (
-    <section id="category-matrix" className="bg-cream py-20 lg:py-28">
+    <section id="category-matrix" className="bg-cream py-16 lg:py-22">
       <div className={CONTAINER}>
         <Reveal>
-          <SectionHeading
-            eyebrow="Product Range"
-            title="Four ingredient categories, one qualified supplier"
-            description="Browse photographed core products or search our full specification catalog across all four categories."
-          />
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-forest-deep sm:text-4xl">
+            Our Products
+          </h2>
         </Reveal>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((c, i) => {
-            const img = c.image || firstImgByCat.get(c.slug) || FALLBACK_IMAGES[c.slug] || IMG.turmeric
-            const count = countByCat.get(c.slug) ?? 0
+            const img = CONCEPT_IMAGES[c.slug] || c.image || CONCEPT_IMAGES['herbal-extracts']
             return (
               <li key={c.slug}>
-                <Reveal delay={i * 80} className="h-full">
+                <Reveal delay={i * 70} className="h-full">
                   <Link
                     href={`/products?category=${c.slug}`}
                     className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sage bg-white transition-all hover:-translate-y-1 hover:border-leaf/60 hover:shadow-[0_18px_40px_-20px_rgba(22,54,26,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
                   >
-                    <div className="aspect-[5/4] w-full overflow-hidden border-b border-sage/50 bg-white p-3">
+                    <div className="aspect-[4/3] w-full overflow-hidden bg-cream">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={img}
-                        alt={`${c.name} representative sample`}
+                        alt={c.name}
                         loading="lazy"
-                        className="size-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
+                        className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                       />
                     </div>
-                    <div className="flex flex-1 flex-col p-5">
-                      <h3 className="font-sans text-xl font-semibold text-forest-deep">{c.name}</h3>
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{c.description}</p>
-                      <p className="mt-auto flex items-center justify-between pt-5 text-sm font-semibold text-forest">
-                        <span>{count} core products</span>
-                        <ArrowUpRight
-                          className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </p>
+                    <div className="flex items-center justify-center px-4 py-4 text-center">
+                      <h3 className="font-sans text-lg font-semibold text-forest-deep group-hover:text-forest">
+                        {c.name}
+                      </h3>
                     </div>
                   </Link>
                 </Reveal>
