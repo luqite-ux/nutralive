@@ -1,13 +1,49 @@
 import { Globe2 } from 'lucide-react'
 import { COMPANY, CONTAINER } from '@/lib/site'
 import { Reveal } from '@/components/site/reveal'
+import { WORLD_COUNTRY_PATHS } from './world-map-data'
+
+// Highlighted key export & partner regions (ISO 3166-1 numeric IDs)
+const ACTIVE_COUNTRY_IDS = new Set([
+  // China (HQ)
+  '156',
+  // North America
+  '840', '124', '484',
+  // South America
+  '076', '032', '152', '170', '604',
+  // Europe
+  '276', '250', '826', '380', '724', '528', '056', '756', '616', '752', '578', '208', '040', '372', '620', '203',
+  // Africa
+  '710', '818', '504', '566', '404', '012', '288', '834',
+  // Asia & Middle East
+  '392', '410', '356', '764', '704', '458', '360', '608', '784', '682', '792', '398',
+  // Oceania
+  '036', '554',
+])
 
 const HUBS = [
-  { id: 'hq', label: 'Nanjing HQ (China)', x: 736, y: 206, lx: -72, ly: 20, w: 136, isHq: true },
-  { id: 'us', label: 'United States', x: 205, y: 175, lx: 0, ly: -18, w: 108, isHq: false },
-  { id: 'eu', label: 'Europe', x: 515, y: 132, lx: 0, ly: -18, w: 92, isHq: false },
-  { id: 'asia', label: 'Asia', x: 842, y: 184, lx: 22, ly: -20, w: 78, isHq: false },
-  { id: 'sea', label: 'Southeast Asia', x: 752, y: 278, lx: 18, ly: 24, w: 112, isHq: false },
+  { id: 'hq', label: 'Nanjing HQ (China)', x: 816.8, y: 184.5, lx: -4, ly: -22, w: 132, isHq: true },
+  { id: 'na', label: 'North America', x: 237.3, y: 158.7, lx: 0, ly: -20, w: 108, isHq: false },
+  { id: 'sa', label: 'South America', x: 358.1, y: 338.7, lx: 0, ly: 22, w: 108, isHq: false },
+  { id: 'eu', label: 'Europe', x: 527.7, y: 121.0, lx: 0, ly: -20, w: 74, isHq: false },
+  { id: 'af', label: 'Africa', x: 558.7, y: 284.7, lx: 0, ly: 22, w: 68, isHq: false },
+  { id: 'as', label: 'Asia', x: 780.0, y: 244.7, lx: -18, ly: 22, w: 60, isHq: false },
+  { id: 'oc', label: 'Oceania', x: 858.7, y: 375.7, lx: 0, ly: 22, w: 78, isHq: false },
+] as const
+
+const ROUTES = [
+  // Nanjing -> Europe
+  'M816.8,184.5 Q672,78 527.7,121.0',
+  // Nanjing -> North America
+  'M816.8,184.5 Q525,24 237.3,158.7',
+  // Nanjing -> South America
+  'M816.8,184.5 Q585,220 358.1,338.7',
+  // Nanjing -> Africa
+  'M816.8,184.5 Q685,222 558.7,284.7',
+  // Nanjing -> Asia / SE Asia
+  'M816.8,184.5 Q798,216 780.0,244.7',
+  // Nanjing -> Oceania
+  'M816.8,184.5 Q864,282 858.7,375.7',
 ] as const
 
 export function GlobalPartnerSectors() {
@@ -21,7 +57,7 @@ export function GlobalPartnerSectors() {
                 Global Customer Network
               </h2>
               <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-                Exporting standardized botanical extracts, amino acids, and functional ingredients worldwide.
+                Exporting standardized botanical extracts, amino acids, and functional ingredients across six continents.
               </p>
             </div>
             <ul className="flex flex-wrap items-center gap-2" aria-label="Export markets">
@@ -38,82 +74,72 @@ export function GlobalPartnerSectors() {
         </Reveal>
 
         <Reveal delay={80} className="mt-10">
-          <div className="overflow-hidden rounded-3xl border border-sage bg-white p-4 sm:p-8 shadow-[0_18px_40px_-28px_rgba(22,54,26,0.22)]">
+          <div className="overflow-hidden rounded-3xl border border-sage bg-white p-3 sm:p-6 shadow-[0_18px_40px_-28px_rgba(22,54,26,0.22)]">
             <svg
-              viewBox="0 0 1000 480"
+              viewBox="0 0 1000 500"
               className="h-auto w-full"
               role="img"
-              aria-label="Global customer export network map connecting Nanjing headquarters to Europe, the United States, Asia, and Southeast Asia"
+              aria-label="Global customer export network map with country borders connecting Nanjing headquarters to North America, South America, Europe, Africa, Asia, and Oceania"
             >
               <defs>
-                <radialGradient id="nl-map-glow" cx="75%" cy="42%" r="60%">
-                  <stop offset="0%" stopColor="#1F4D2B" stopOpacity="0.09" />
+                <radialGradient id="nl-map-glow" cx="80%" cy="38%" r="65%">
+                  <stop offset="0%" stopColor="#1F4D2B" stopOpacity="0.08" />
                   <stop offset="100%" stopColor="#F7F5EE" stopOpacity="0" />
                 </radialGradient>
               </defs>
 
-              <rect width="1000" height="480" rx="18" fill="#FAF9F5" />
-              <rect width="1000" height="480" rx="18" fill="url(#nl-map-glow)" />
+              {/* Clean ocean backdrop */}
+              <rect width="1000" height="500" rx="18" fill="#F5F8F5" />
+              <rect width="1000" height="500" rx="18" fill="url(#nl-map-glow)" />
 
-              {/* Subtle latitude / longitude grid */}
-              <g stroke="#DDE5DB" strokeWidth="0.8" strokeDasharray="3 5">
-                <line x1="40" y1="120" x2="960" y2="120" />
-                <line x1="40" y1="240" x2="960" y2="240" />
-                <line x1="40" y1="360" x2="960" y2="360" />
-                <line x1="250" y1="30" x2="250" y2="450" />
-                <line x1="500" y1="30" x2="500" y2="450" />
-                <line x1="750" y1="30" x2="750" y2="450" />
+              {/* Subtle latitude / longitude graticule */}
+              <g stroke="#DCE6DC" strokeWidth="0.7" strokeDasharray="3 5">
+                <line x1="20" y1="125" x2="980" y2="125" />
+                <line x1="20" y1="250" x2="980" y2="250" />
+                <line x1="20" y1="375" x2="980" y2="375" />
+                <line x1="260" y1="20" x2="260" y2="480" />
+                <line x1="500" y1="20" x2="500" y2="480" />
+                <line x1="740" y1="20" x2="740" y2="480" />
               </g>
 
-              {/* Stylized vector world continents */}
-              <g fill="#DCE7DA" stroke="#C1D5BF" strokeWidth="1.2" strokeLinejoin="round">
-                {/* North America */}
-                <path d="M85,95 L155,75 L255,82 L305,115 L292,158 L255,188 L230,218 L205,248 L188,242 L175,215 L145,192 L110,165 L80,132 Z" />
-                {/* Greenland */}
-                <path d="M312,55 L368,48 L382,78 L345,98 L315,82 Z" />
-                {/* South America */}
-                <path d="M238,262 L288,270 L328,312 L315,365 L282,422 L258,430 L245,388 L236,332 L222,292 Z" />
-                {/* Europe */}
-                <path d="M445,105 L498,78 L562,80 L592,108 L572,148 L528,162 L482,165 L452,148 L442,126 Z" />
-                {/* Africa */}
-                <path d="M452,182 L526,176 L576,204 L595,252 L568,324 L535,388 L502,385 L478,325 L452,268 L434,220 Z" />
-                {/* Asia */}
-                <path d="M585,92 L695,78 L815,92 L878,128 L868,176 L818,224 L765,248 L724,254 L676,232 L636,246 L602,216 L584,174 L574,132 Z" />
-                {/* Japan / East Asia Islands */}
-                <path d="M845,165 L864,172 L858,198 L840,204 L836,184 Z" />
-                {/* Southeast Asia Archipelago */}
-                <path d="M726,268 L758,272 L784,292 L762,306 L724,292 Z" />
-                <path d="M792,286 L822,292 L832,308 L802,308 Z" />
-                {/* Australia */}
-                <path d="M782,334 L858,328 L898,358 L888,404 L836,416 L786,392 Z" />
+              {/* Accurate Natural Earth 110m country polygons (all 6 inhabited continents) */}
+              <g stroke="#FFFFFF" strokeWidth="0.65" strokeLinejoin="round">
+                {WORLD_COUNTRY_PATHS.map((country) => {
+                  const isChina = country.id === '156'
+                  const isActive = ACTIVE_COUNTRY_IDS.has(country.id)
+                  return (
+                    <path
+                      key={country.id}
+                      d={country.d}
+                      fill={isChina ? '#87B58C' : isActive ? '#B8D4B6' : '#DCE7DA'}
+                    >
+                      {country.name ? <title>{country.name}</title> : null}
+                    </path>
+                  )
+                })}
               </g>
 
-              {/* Export Trade Routes radiating from Nanjing HQ */}
-              <g fill="none" stroke="#1F4D2B" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="6 6" opacity="0.72">
-                {/* Nanjing -> Europe */}
-                <path d="M736,206 Q625,105 515,132" />
-                {/* Nanjing -> United States (trans-Pacific / global arc) */}
-                <path d="M736,206 Q470,52 205,175" />
-                {/* Nanjing -> Asia */}
-                <path d="M736,206 Q792,168 842,184" />
-                {/* Nanjing -> Southeast Asia */}
-                <path d="M736,206 Q746,244 752,278" />
+              {/* Global Export Trade Routes radiating from Nanjing HQ */}
+              <g fill="none" stroke="#1F4D2B" strokeWidth="1.9" strokeLinecap="round" strokeDasharray="5 5" opacity="0.78">
+                {ROUTES.map((d, idx) => (
+                  <path key={idx} d={d} />
+                ))}
               </g>
 
-              {/* Market Nodes & Clean Non-Overlapping Labels */}
+              {/* Regional Nodes & Clean Non-Overlapping Labels */}
               {HUBS.map((hub) => (
                 <g key={hub.id}>
                   <circle
                     cx={hub.x}
                     cy={hub.y}
-                    r={hub.isHq ? 14 : 11}
+                    r={hub.isHq ? 13 : 10}
                     fill={hub.isHq ? '#D97706' : '#1F4D2B'}
-                    opacity="0.18"
+                    opacity="0.2"
                   />
                   <circle
                     cx={hub.x}
                     cy={hub.y}
-                    r={hub.isHq ? 6.5 : 5}
+                    r={hub.isHq ? 6 : 4.5}
                     fill={hub.isHq ? '#B45309' : '#1F4D2B'}
                     stroke="#FFFFFF"
                     strokeWidth="2"
@@ -121,12 +147,13 @@ export function GlobalPartnerSectors() {
                   <g transform={`translate(${hub.x + hub.lx}, ${hub.y + hub.ly})`}>
                     <rect
                       x={-hub.w / 2}
-                      y="-13"
+                      y="-12"
                       width={hub.w}
-                      height="22"
-                      rx="11"
+                      height="21"
+                      rx="10.5"
                       fill="#FFFFFF"
-                      stroke={hub.isHq ? '#B45309' : '#C1D5BF'}
+                      fillOpacity="0.96"
+                      stroke={hub.isHq ? '#B45309' : '#9EC19B'}
                       strokeWidth="1.2"
                     />
                     <text
@@ -134,7 +161,7 @@ export function GlobalPartnerSectors() {
                       y="2"
                       textAnchor="middle"
                       fill="#16361A"
-                      fontSize="11"
+                      fontSize="10.5"
                       fontWeight="600"
                       fontFamily="system-ui, -apple-system, sans-serif"
                     >

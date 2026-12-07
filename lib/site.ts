@@ -48,7 +48,7 @@ export const COMPANY = {
     { label: '0086 153 8084 0764', href: 'tel:+8615380840764' },
   ],
   email: 'info@nutraliveingredients.com',
-  markets: ['Europe', 'United States', 'Asia', 'Southeast Asia'],
+  markets: ['North America', 'South America', 'Europe', 'Africa', 'Asia', 'Oceania'],
 } as const
 
 export const NAV_LINKS = [

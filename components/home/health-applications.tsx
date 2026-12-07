@@ -17,17 +17,17 @@ export const SECTOR_ICONS: Record<SectorSlug, LucideIcon> = {
 
 const SECTOR_IMAGES: Record<SectorSlug, string> = {
   'skin-care':
-    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/applications-v4/skin-care-61e0ada8.jpg',
+    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/applications-v5/skin-care-e899bcdd.jpg',
   'joint-health':
-    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/applications-v4/joint-health-bef27bea.jpg',
+    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/applications-v5/joint-health-4d43ab69.jpg',
   'cardiovascular-health':
-    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/applications-v4/cardiovascular-e2da9198.jpg',
+    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/applications-v5/cardiovascular-health-bd31eb05.jpg',
   'cognition-improvement':
-    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/applications-v4/cognition-50a36214.jpg',
+    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/applications-v5/cognition-improvement-d99332e9.jpg',
   'sports-nutrition':
-    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/applications-v4/sports-nutrition-bf352919.jpg',
+    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/applications-v5/sports-nutrition-b4511490.jpg',
   'vision-protection':
-    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/applications-v4/vision-protection-d038f3bf.jpg',
+    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/nutralive/applications-v5/vision-protection-23dff067.jpg',
 }
 
 export async function HealthApplications() {
@@ -54,9 +54,9 @@ export async function HealthApplications() {
                       src={bg}
                       alt={s.name}
                       loading="lazy"
-                      className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                      className="absolute inset-0 size-full object-cover object-[center_22%] transition-transform duration-700 group-hover:scale-[1.06]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0D2312]/95 via-[#0D2312]/58 to-[#0D2312]/10" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0D2312]/90 via-[#0D2312]/32 to-transparent" />
 
                     <div className="relative z-10 flex flex-col">
                       <h3 className="font-sans text-2xl font-semibold text-white drop-shadow-xs">
