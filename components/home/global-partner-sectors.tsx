@@ -3,11 +3,11 @@ import { COMPANY, CONTAINER } from '@/lib/site'
 import { Reveal } from '@/components/site/reveal'
 
 const HUBS = [
-  { id: 'hq', label: 'Nanjing HQ (China)', x: 752, y: 204, isHq: true },
-  { id: 'us', label: 'United States', x: 205, y: 175, isHq: false },
-  { id: 'eu', label: 'Europe', x: 515, y: 132, isHq: false },
-  { id: 'asia', label: 'Asia', x: 792, y: 185, isHq: false },
-  { id: 'sea', label: 'Southeast Asia', x: 745, y: 274, isHq: false },
+  { id: 'hq', label: 'Nanjing HQ (China)', x: 736, y: 206, lx: -72, ly: 20, w: 136, isHq: true },
+  { id: 'us', label: 'United States', x: 205, y: 175, lx: 0, ly: -18, w: 108, isHq: false },
+  { id: 'eu', label: 'Europe', x: 515, y: 132, lx: 0, ly: -18, w: 92, isHq: false },
+  { id: 'asia', label: 'Asia', x: 842, y: 184, lx: 22, ly: -20, w: 78, isHq: false },
+  { id: 'sea', label: 'Southeast Asia', x: 752, y: 278, lx: 18, ly: 24, w: 112, isHq: false },
 ] as const
 
 export function GlobalPartnerSectors() {
@@ -91,16 +91,16 @@ export function GlobalPartnerSectors() {
               {/* Export Trade Routes radiating from Nanjing HQ */}
               <g fill="none" stroke="#1F4D2B" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="6 6" opacity="0.72">
                 {/* Nanjing -> Europe */}
-                <path d="M752,204 Q635,105 515,132" />
+                <path d="M736,206 Q625,105 515,132" />
                 {/* Nanjing -> United States (trans-Pacific / global arc) */}
-                <path d="M752,204 Q480,52 205,175" />
+                <path d="M736,206 Q470,52 205,175" />
                 {/* Nanjing -> Asia */}
-                <path d="M752,204 Q775,182 792,185" />
+                <path d="M736,206 Q792,168 842,184" />
                 {/* Nanjing -> Southeast Asia */}
-                <path d="M752,204 Q756,240 745,274" />
+                <path d="M736,206 Q746,244 752,278" />
               </g>
 
-              {/* Market Nodes & Clean Labels */}
+              {/* Market Nodes & Clean Non-Overlapping Labels */}
               {HUBS.map((hub) => (
                 <g key={hub.id}>
                   <circle
@@ -118,11 +118,11 @@ export function GlobalPartnerSectors() {
                     stroke="#FFFFFF"
                     strokeWidth="2"
                   />
-                  <g transform={`translate(${hub.x}, ${hub.y + (hub.id === 'sea' ? 24 : -16)})`}>
+                  <g transform={`translate(${hub.x + hub.lx}, ${hub.y + hub.ly})`}>
                     <rect
-                      x={hub.isHq ? -68 : -54}
+                      x={-hub.w / 2}
                       y="-13"
-                      width={hub.isHq ? 136 : 108}
+                      width={hub.w}
                       height="22"
                       rx="11"
                       fill="#FFFFFF"
