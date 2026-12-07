@@ -1,10 +1,19 @@
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Bone, Brain, Dumbbell, Eye, HeartPulse, Sparkles, type LucideIcon } from 'lucide-react'
 import { SECTORS } from '@/lib/sectors'
 import { getProducts } from '@/lib/catalog'
 import type { SectorSlug } from '@/lib/products'
 import { CONTAINER } from '@/lib/site'
 import { Reveal } from '@/components/site/reveal'
+
+export const SECTOR_ICONS: Record<SectorSlug, LucideIcon> = {
+  'skin-care': Sparkles,
+  'joint-health': Bone,
+  'cardiovascular-health': HeartPulse,
+  'cognition-improvement': Brain,
+  'sports-nutrition': Dumbbell,
+  'vision-protection': Eye,
+}
 
 const SECTOR_IMAGES: Record<SectorSlug, string> = {
   'skin-care':
