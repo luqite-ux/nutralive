@@ -6,6 +6,8 @@ import { CONTAINER } from '@/lib/site'
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.nutraliveingredients.com').replace(/\/$/, '')
 
+export const revalidate = 60
+
 export const metadata: Metadata = {
   title: 'Products — Herbal Extracts & Functional Ingredients',
   description:

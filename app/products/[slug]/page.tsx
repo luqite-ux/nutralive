@@ -13,6 +13,8 @@ import { COMPANY, CONTAINER, IMG } from '@/lib/site'
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.nutraliveingredients.com').replace(/\/$/, '')
 
+export const revalidate = 60
+
 const FLAGSHIP_HERBAL_SLUGS = [
   'rhodiola-extract',
   'bilberry-extract',
