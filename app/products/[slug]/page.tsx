@@ -135,7 +135,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     ],
   }
 
-  const heroGallery = product.gallery.length > 0 ? product.gallery.slice(0, 3) : (product.image ? [product.image] : [])
+  const heroGallery = product.gallery.length > 0 ? product.gallery : (product.image ? [product.image] : [])
 
   return (
     <>

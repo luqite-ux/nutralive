@@ -19,7 +19,7 @@ export function ProductHeroGallery({
   productName: string
   images: string[]
 }) {
-  const heroImages = images.slice(0, 3)
+  const heroImages = images
   const [selectedIdx, setSelectedIdx] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
 
